@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandey Job Portal | Premier Job Notification Portal</title>
+    <meta name="description" content="Discover latest Government exam notifications, admit cards, exam results, syllabus, and private sector corporate jobs. Fast, responsive, and bookmarkable.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area" id="logo-home">
+                <div class="logo-icon">
+                    <img src="logo.png"
+                         alt="Pandey Job Portal"
+                         style="width:42px;height:42px;">
+                    <!--<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        <path d="M12 11v6"></path>
+                        <path d="M9 14h6"></path>
+                    </svg>-->
+                </div>
+                <div class="logo-text">
+                    <h1>Pandey<span>JobPortal</span></h1>
+                    <span class="logo-sub">Goverment Plus Corporate Jobs</span>
+                </div>
+            </div>
+
+            <!-- UNIFIED SEARCH BAR -->
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="unified-search" placeholder="Search jobs, results, agencies, skills...">
+                <button class="clear-search-btn" id="clear-search" style="display: none;">&times;</button>
+            </div>
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+                <button class="action-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button class="action-btn" id="bookmark-toggle" title="View Bookmarks" aria-label="View Bookmarks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="badge" id="bookmark-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="app-nav">
+        <div class="nav-container">
+            <button class="nav-link active" id="nav-gov" data-target="gov-hub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                Government Jobs Hub
+            </button>
+            <button class="nav-link" id="nav-corp" data-target="corp-hub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    <rect x="12" y="11" width="8" height="6" rx="1"></rect>
+                </svg>
+                Corporate Careers
+            </button>
+            <button class="nav-link" id="nav-academic" data-target="academic-sec">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                Syllabus & Admissions
+            </button>
+            <button class="nav-link" id="nav-admin" data-target="admin-portal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Admin Control
+            </button>
+        </div>
+    </nav>
+
+    <!-- NEWS FLASH TICKER -->
+    <div class="news-ticker-container">
+        <div class="ticker-label">LATEST CORNER</div>
+        <div class="ticker-content">
+            <div class="ticker-scroll" id="ticker-scroll-content">
+                <span class="ticker-item">🔥 UPSC Civil Services Final Result 2025 Declared! Check Cutoffs & Merit List.</span>
+                <span class="ticker-item">📢 SSC CGL 2026 Online Forms closing on 24-July-2026. Apply now!</span>
+                <span class="ticker-item">⭐ Senior DevOps Developer vacancy open at CloudScale Systems. Remote options available.</span>
+                <span class="ticker-item">🎓 IIT JAM 2027 Admission Online Forms are now live.</span>
+                <span class="ticker-item">💡 Graduate Software Trainee cohort starting soon at Aether Systems.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main class="app-main-content">
+
+        <!-- 1. GOVERNMENT HUB VIEW -->
+        <section id="gov-hub" class="view-panel active">
+            <!-- TRENDING QUICK CARDS -->
+            <div class="trending-section">
+                <h3 class="section-title">Trending Notifications</h3>
+                <div class="trending-grid" id="trending-grid-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- CORE THREE COLUMNS (Results, Admit Card, Latest Jobs) -->
+            <div class="gov-core-grid">
+                <!-- Column 1: Results -->
+                <div class="gov-col card-panel">
+                    <div class="panel-header bg-results">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <h2>Exam Results</h2>
+                    </div>
+                    <div class="panel-body" id="gov-results-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 2: Admit Card -->
+                <div class="gov-col card-panel">
+                    <div class="panel-header bg-admit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <h2>Admit Card</h2>
+                    </div>
+                    <div class="panel-body" id="gov-admit-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 3: Latest Jobs -->
+                <div class="gov-col card-panel">
+                    <div class="panel-header bg-jobs">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                        <h2>Latest Jobs</h2>
+                    </div>
+                    <div class="panel-body" id="gov-jobs-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECONDARY COLUMNS (Answer Key, Syllabus, Admission) -->
+            <div class="gov-secondary-section" id="academic-sec-sub">
+                <h3 class="section-title">Academic & Resources</h3>
+                <div class="gov-core-grid secondary-grid">
+                    <!-- Answer Keys -->
+                    <div class="gov-col card-panel">
+                        <div class="panel-header bg-keys">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                            </svg>
+                            <h3>Answer Keys</h3>
+                        </div>
+                        <ul class="simple-link-list" id="gov-keys-list">
+                            <!-- Loaded dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Syllabus -->
+                    <div class="gov-col card-panel">
+                        <div class="panel-header bg-syllabus">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <h3>Syllabus</h3>
+                        </div>
+                        <ul class="simple-link-list" id="gov-syllabus-list">
+                            <!-- Loaded dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Admission -->
+                    <div class="gov-col card-panel">
+                        <div class="panel-header bg-admissions">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="panel-icon">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                            </svg>
+                            <h3>Admissions</h3>
+                        </div>
+                        <ul class="simple-link-list" id="gov-admission-list">
+                            <!-- Loaded dynamically -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CORPORATE CAREERS VIEW -->
+        <section id="corp-hub" class="view-panel">
+            <div class="corp-container">
+                <!-- FILTER SIDEBAR -->
+                <aside class="corp-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Filter Jobs</h3>
+                        <button class="reset-filters-btn" id="reset-filters">Reset All</button>
+                    </div>
+
+                    <!-- Job Type Filters -->
+                    <div class="filter-group">
+                        <label class="filter-group-title">Job Type</label>
+                        <div class="checkbox-list">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-type" value="Full-Time">
+                                <span class="checkbox-box"></span> Full-Time
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-type" value="Internship">
+                                <span class="checkbox-box"></span> Internship
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Work Location Filters -->
+                    <div class="filter-group">
+                        <label class="filter-group-title">Location</label>
+                        <div class="checkbox-list" id="location-filters-list">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-loc" value="Remote">
+                                <span class="checkbox-box"></span> Remote
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-loc" value="Bengaluru">
+                                <span class="checkbox-box"></span> Bengaluru
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-loc" value="Mumbai">
+                                <span class="checkbox-box"></span> Mumbai
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-loc" value="Pune">
+                                <span class="checkbox-box"></span> Pune
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Experience Level Filters -->
+                    <div class="filter-group">
+                        <label class="filter-group-title">Experience</label>
+                        <div class="checkbox-list">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-exp" value="Fresher">
+                                <span class="checkbox-box"></span> Fresher
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-exp" value="Trainee">
+                                <span class="checkbox-box"></span> 0 - 1 Years
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-exp" value="Mid">
+                                <span class="checkbox-box"></span> 2+ Years
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="corp-filter-exp" value="Senior">
+                                <span class="checkbox-box"></span> 5+ Years
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Tech Stack / Skills -->
+                    <div class="filter-group">
+                        <label class="filter-group-title">Skills & Tags</label>
+                        <div class="skills-tags-filter" id="skills-tags-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- CORPORATE JOBS FEED -->
+                <div class="corp-feed">
+                    <div class="feed-header">
+                        <h2 class="feed-count" id="corp-job-count">Showing 0 Private Jobs</h2>
+                        <div class="feed-sorting">
+                            <label for="corp-sort">Sort By:</label>
+                            <select id="corp-sort">
+                                <option value="default">Relevance</option>
+                                <option value="salary-high">Salary: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="corp-grid" id="corp-jobs-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ACADEMIC DETAILS SECTION (Fallback View for navigation) -->
+        <section id="academic-sec" class="view-panel">
+            <!-- Redirects context to syllabus + admissions section in Gov Hub -->
+            <div class="academic-hero">
+                <div class="academic-hero-text">
+                    <h2>Syllabus, Exam Patterns & College Admissions</h2>
+                    <p>Access structured PDF links, revised scheme notifications, and key university admission schedules compiled for you.</p>
+                </div>
+            </div>
+            <div class="academic-core-container" id="academic-core-anchor">
+                <!-- Filled dynamically by script using secondary gov categories -->
+            </div>
+        </section>
+
+        <!-- 4. ADMIN CONTROL PANEL VIEW -->
+        <section id="admin-portal" class="view-panel">
+            <div class="admin-container">
+                <!-- Left panel: Directory & Export -->
+                <div class="admin-directory-panel">
+                    <div class="admin-panel-header">
+                        <h2>Job Directory</h2>
+                        <div class="admin-search-wrapper">
+                            <input type="text" id="admin-dir-search" placeholder="Search entries...">
+                        </div>
+                    </div>
+                    <div class="admin-dir-tabs">
+                        <button class="dir-tab-btn active" data-group="all">All</button>
+                        <button class="dir-tab-btn" data-group="government">Gov</button>
+                        <button class="dir-tab-btn" data-group="corporate">Corporate</button>
+                    </div>
+                    <div class="admin-dir-list" id="admin-dir-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    
+                    <div class="admin-export-box">
+                        <h3>Export Database</h3>
+                        <p>Generate and download a fresh copy of your jobs dataset file to save changes permanently.</p>
+                        <button class="admin-export-btn" id="export-db-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-icon">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Export Database File (jobs_data.js)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right panel: Form Editor -->
+                <div class="admin-form-panel">
+                    <div class="admin-panel-header">
+                        <h2 id="form-action-title">Create New Posting</h2>
+                        <button class="reset-form-btn" id="reset-form-btn">Clear / Add New</button>
+                    </div>
+                    
+                    <form id="admin-job-form" class="admin-form">
+                        <input type="hidden" id="entry-id">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="entry-category">Category *</label>
+                                <select id="entry-category" required>
+                                    <option value="latestJobs">Government: Latest Job</option>
+                                    <option value="admitCards">Government: Admit Card</option>
+                                    <option value="results">Government: Result</option>
+                                    <option value="answerKeys">Government: Answer Key</option>
+                                    <option value="syllabus">Government: Syllabus</option>
+                                    <option value="admission">Government: Admission</option>
+                                    <option value="corporate">Corporate / Private Job</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Common Field -->
+                        <div class="form-group">
+                            <label for="entry-title">Post / Job Title *</label>
+                            <input type="text" id="entry-title" required placeholder="e.g. UPSC Civil Services Prelims 2026 Online Form">
+                        </div>
+
+                        <!-- GOVT SPECIFIC FIELDS -->
+                        <div id="admin-gov-fields" class="form-section">
+                            <div class="form-row-2col">
+                                <div class="form-group">
+                                    <label for="gov-agency">Agency / Organiser *</label>
+                                    <input type="text" id="gov-agency" placeholder="e.g. UPSC, SSC, Railways">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gov-postname">Post Name / Subject</label>
+                                    <input type="text" id="gov-postname" placeholder="e.g. IAS / IFS, Constable, LDC">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gov-vacancies">Total Vacancies</label>
+                                <input type="text" id="gov-vacancies" placeholder="e.g. 1,056 or N/A">
+                            </div>
+
+                            <label class="section-divider">Important Dates</label>
+                            <div class="form-row-2col">
+                                <div class="form-group">
+                                    <label for="gov-date-start">Apply Start Date</label>
+                                    <input type="text" id="gov-date-start" placeholder="e.g. 2026-07-15">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gov-date-last">Apply Last Date</label>
+                                    <input type="text" id="gov-date-last" placeholder="e.g. 2026-08-10">
+                                </div>
+                            </div>
+                            <div class="form-row-3col">
+                                <div class="form-group">
+                                    <label for="gov-date-exam">Exam Date</label>
+                                    <input type="text" id="gov-date-exam" placeholder="e.g. October 2026">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gov-date-admit">Admit Card Date</label>
+                                    <input type="text" id="gov-date-admit" placeholder="e.g. Sept 2026">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gov-date-result">Result Date</label>
+                                    <input type="text" id="gov-date-result" placeholder="e.g. Nov 2026">
+                                </div>
+                            </div>
+
+                            <label class="section-divider">Application Fees</label>
+                            <div class="form-row-3col">
+                                <div class="form-group">
+                                    <label for="gov-fee-gen">Gen/OBC/EWS Fee</label>
+                                    <input type="text" id="gov-fee-gen" placeholder="e.g. ₹100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gov-fee-scst">SC/ST/PH Fee</label>
+                                    <input type="text" id="gov-fee-scst" placeholder="e.g. ₹0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gov-fee-female">Female Fee</label>
+                                    <input type="text" id="gov-fee-female" placeholder="e.g. ₹0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="gov-fee-mode">Fee Payment Mode</label>
+                                <input type="text" id="gov-fee-mode" placeholder="e.g. Online Net Banking, Credit/Debit Card">
+                            </div>
+
+                            <label class="section-divider">Age Limits</label>
+                            <div class="form-row-2col">
+                                <div class="form-group">
+                                    <label for="gov-age-min">Minimum Age</label>
+                                    <input type="text" id="gov-age-min" placeholder="e.g. 21 Years">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gov-age-max">Maximum Age</label>
+                                    <input type="text" id="gov-age-max" placeholder="e.g. 32 Years">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="gov-age-note">Age Relaxation Note</label>
+                                <input type="text" id="gov-age-note" placeholder="e.g. Age relaxation extra as per rules.">
+                            </div>
+
+                            <label class="section-divider">Qualifications & Direct Links</label>
+                            <div class="form-group">
+                                <label for="gov-eligibility">Eligibility / Educational Qualifications</label>
+                                <textarea id="gov-eligibility" rows="3" placeholder="e.g. Bachelor's Degree in any stream from any recognized university in India."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="gov-link-apply">Apply Link (URL)</label>
+                                <input type="text" id="gov-link-apply" placeholder="e.g. https://upsconline.nic.in">
+                            </div>
+                            <div class="form-group">
+                                <label for="gov-link-pdf">Notification PDF URL</label>
+                                <input type="text" id="gov-link-pdf" placeholder="e.g. https://upsc.gov.in/notifications">
+                            </div>
+                            <div class="form-group">
+                                <label for="gov-link-web">Official Website URL</label>
+                                <input type="text" id="gov-link-web" placeholder="e.g. https://upsc.gov.in">
+                            </div>
+                        </div>
+
+                        <!-- CORPORATE SPECIFIC FIELDS -->
+                        <div id="admin-corp-fields" class="form-section" style="display: none;">
+                            <div class="form-row-2col">
+                                <div class="form-group">
+                                    <label for="corp-company">Company Name *</label>
+                                    <input type="text" id="corp-company" placeholder="e.g. InnovateTech Solutions">
+                                </div>
+                                <div class="form-group">
+                                    <label for="corp-logo-text">Logo Text (2 Letters) *</label>
+                                    <input type="text" id="corp-logo-text" maxLength="2" placeholder="e.g. IT">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="corp-logo-bg">Logo Color Accent</label>
+                                <input type="color" id="corp-logo-bg" value="#4f46e5">
+                            </div>
+                            <div class="form-row-2col">
+                                <div class="form-group">
+                                    <label for="corp-location">Job Location *</label>
+                                    <input type="text" id="corp-location" placeholder="e.g. Remote (India) or Bengaluru, India">
+                                </div>
+                                <div class="form-group">
+                                    <label for="corp-type">Job Type *</label>
+                                    <select id="corp-type">
+                                        <option value="Full-Time">Full-Time</option>
+                                        <option value="Internship">Internship</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row-2col">
+                                <div class="form-group">
+                                    <label for="corp-salary">Salary Range</label>
+                                    <input type="text" id="corp-salary" placeholder="e.g. ₹12,00,000 - ₹15,00,000 / year">
+                                </div>
+                                <div class="form-group">
+                                    <label for="corp-experience">Experience Required</label>
+                                    <input type="text" id="corp-experience" placeholder="e.g. 3+ Years or Fresher">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="corp-tags">Skills / Tags (Comma separated)</label>
+                                <input type="text" id="corp-tags" placeholder="e.g. React, Node.js, SQL, AWS">
+                            </div>
+                            <div class="form-group">
+                                <label for="corp-short-info">Short Brief / Summary *</label>
+                                <input type="text" id="corp-short-info" placeholder="e.g. We are seeking a DevOps engineer to scale AWS infrastructure.">
+                            </div>
+                            <div class="form-group">
+                                <label for="corp-description">Full Job Description (Supports Markdown) *</label>
+                                <textarea id="corp-description" rows="8" placeholder="#### About the Role&#10;Describe details here...&#10;&#10;#### Requirements&#10;- Requirement 1&#10;- Requirement 2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="corp-link-apply">Apply URL *</label>
+                                <input type="text" id="corp-link-apply" placeholder="e.g. https://careers.company.com/apply">
+                            </div>
+                            <div class="form-group">
+                                <label for="corp-link-web">Company Careers Website</label>
+                                <input type="text" id="corp-link-web" placeholder="e.g. https://company.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="admin-submit-btn" id="admin-submit-btn">Save Entry</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING/OVERLAY DETAILS VIEW (SIDE SLIDE-OUT PANEL) -->
+    <div class="details-overlay" id="job-details-modal">
+        <div class="details-backdrop" id="modal-backdrop"></div>
+        <div class="details-container">
+            <button class="close-overlay-btn" id="close-details-btn" aria-label="Close details">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Details Content Dynamic Injector -->
+            <div class="details-scrollable-content" id="details-inner-content">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKMARKS DRAWER (SLIDE-OUT FROM RIGHT) -->
+    <div class="drawer-overlay" id="bookmarks-drawer">
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+        <div class="drawer-container">
+            <div class="drawer-header">
+                <h2>Saved Bookmarks</h2>
+                <button class="close-drawer-btn" id="close-drawer-btn">&times;</button>
+            </div>
+            <div class="drawer-body" id="bookmarks-list-container">
+                <!-- Bookmarked lists -->
+                <p class="empty-state">No saved notifications yet. Bookmark items to view them here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS WRAPPER -->
+    <div class="toast-wrapper" id="toast-wrapper"></div>
+
+    <!-- MOCK APPLICATION MODAL -->
+    <div class="mock-apply-modal" id="mock-apply-modal">
+        <div class="mock-modal-box">
+            <div class="mock-loader" id="mock-loader">
+                <div class="spinner"></div>
+                <p id="mock-loader-text">Connecting to Exam portal...</p>
+            </div>
+            <div class="mock-success" id="mock-success" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <h3>Action Executed Successfully!</h3>
+                <p id="mock-success-desc">Redirecting to target URL...</p>
+                <button class="mock-btn" id="mock-close-btn">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>Pandey<span>Job</span> Portal</h2>
+                <p>The Premium Jobs & Exams Aggregation Hub</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal & Info</h4>
+                <a href="#about" class="footer-link">About Us</a>
+                <a href="#terms" class="footer-link">Terms & Conditions</a>
+                <a href="#privacy" class="footer-link">Privacy Policy</a>
+            </div>
+            <div class="footer-disclaimer">
+                <p><strong>Disclaimer:</strong> Pandey Jobportal Private is a private educational and career portal. We are not associated with any government department, recruitment agency, or official exam board. All information provided here is for informational and educational purposes only.</p>
+                <p class="copyright">&copy; 2026 Pandey Jobportal. Designed with premium aesthetics.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+
+<div id="admin-login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
+<div style="background:#fff;padding:20px;border-radius:8px;max-width:320px;width:90%">
+<h3>Admin Login</h3>
+<input id="admin-user" placeholder="Username" style="width:100%;margin:6px 0;padding:8px">
+<input id="admin-pass" type="password" placeholder="Password" style="width:100%;margin:6px 0;padding:8px">
+<button id="admin-login-btn">Login</button>
+<button id="admin-cancel-btn">Cancel</button>
+<p id="admin-login-error" style="color:red"></p>
+</div></div>
+
+</body>
+</html>
